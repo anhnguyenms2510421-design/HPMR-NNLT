@@ -1,0 +1,86 @@
+\documentclass[12pt, a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage[a4paper, margin=2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+	% Trang trí viền trang bìa
+	\begin{tikzpicture}[remember picture, overlay, inner sep=0, outer sep=0]
+		\draw[blue!70!black, line width=4pt]
+			([xshift=-1.5cm, yshift=-2cm]current page.north east) coordinate (A) --
+			([xshift=1.5cm, yshift=-2cm]current page.north west) coordinate (B) --
+			([xshift=1.5cm, yshift=2cm]current page.south west) coordinate (C) --
+			([xshift=-1.5cm, yshift=2cm]current page.south east) coordinate (D) -- cycle;
+
+		\draw ([yshift=0.5cm, xshift=-0.5cm]A) -- ([yshift=0.5cm, xshift=0.5cm]B) --
+			([yshift=-0.5cm, xshift=0.5cm]B) -- ([yshift=-0.5cm, xshift=-0.5cm]B) --
+			([yshift=0.5cm, xshift=-0.5cm]C) -- ([yshift=0.5cm, xshift=0.5cm]C) --
+			([yshift=-0.5cm, xshift=0.5cm]C) -- ([yshift=-0.5cm, xshift=-0.5cm]D) --
+			([yshift=0.5cm, xshift=-0.5cm]D) -- ([yshift=0.5cm, xshift=0.5cm]D) --
+			([yshift=-0.5cm, xshift=0.5cm]A) -- ([yshift=-0.5cm, xshift=-0.5cm]A) --
+			([yshift=0.5cm, xshift=-0.5cm]A);
+
+		\draw ([yshift=-0.3cm, xshift=0.3cm]A) -- ([yshift=-0.3cm, xshift=-0.3cm]B) --
+			([yshift=0.3cm, xshift=-0.3cm]B) -- ([yshift=0.3cm, xshift=0.3cm]B) --
+			([yshift=-0.3cm, xshift=0.3cm]C) -- ([yshift=-0.3cm, xshift=-0.3cm]C) --
+			([yshift=0.3cm, xshift=-0.3cm]C) -- ([yshift=0.3cm, xshift=0.3cm]D) --
+			([yshift=-0.3cm, xshift=0.3cm]D) -- ([yshift=-0.3cm, xshift=-0.3cm]D) --
+			([yshift=0.3cm, xshift=-0.3cm]A) -- ([yshift=0.3cm, xshift=0.3cm]A) --
+			([yshift=-0.3cm, xshift=0.3cm]A);
+	\end{tikzpicture}
+
+	% Trang 1 (trang bìa)
+	\thispagestyle{empty}
+	\begin{center}
+		\textbf{ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH} \\[3pt]
+		\textbf{TRƯỜNG ĐẠI HỌC BÁCH KHOA} \\[3pt]
+		\textbf{KHOA ĐIỆN - ĐIỆN TỬ} \\[3pt]
+		\begin{tikzpicture}
+			\draw[yshift=-0.3cm, dash pattern=on 3pt off 1pt] (0,0) -- (12,0);
+		\end{tikzpicture}
+	\end{center}
+
+	\vspace{8pt}
+
+	\begin{center}
+		\includegraphics[width=2.5in]{logo}
+	\end{center}
+
+	\begin{center}
+		{\Large \textbf{BÁO CÁO HỌC PHẦN MỞ RỘNG}} \\[4pt]
+		{\Large \textbf{MÔN: NGÔN NGỮ LẬP TRÌNH (EE2081)}} \\[6pt]
+		\rule{14cm}{1pt} \\[10pt]
+		{\Large \textbf{ĐỀ TÀI:\\[4pt] TỐI ƯU VỊ TRÍ LINH KIỆN DỰA VÀO HPWL\\[4pt] SỬ DỤNG NGÔN NGỮ C}}
+	\end{center}
+
+	\vspace{1cm}
+
+	\begin{center}
+		\renewcommand{\arraystretch}{1.35}
+		\begin{tabular}{rl}
+			GVHD: & TS. Nguyễn Chấn Việt \\
+			Lớp: & A01 \\
+			Nhóm: & CtrlC\_CtrlV\_A01 \\
+			Danh sách thành viên: & Nguyễn Hoàng Anh - 2510421 \\
+			& Nguyễn Hồng Phúc - 2510902 \\
+			& Nguyễn Đỗ Trọng Phụng - 2510906 \\
+			& Nguyễn Minh Đức - 2510519 \\
+			& Nguyễn Hà Giang - XXXXXXX \\
+		\end{tabular}
+	\end{center}
+
+	\vfill
+	\begin{center}
+		{\footnotesize Tp. Hồ Chí Minh, Tháng 12/2026}
+	\end{center}
+	\vspace{0.5cm}
+
+\end{document}

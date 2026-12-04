@@ -1,26 +1,34 @@
-CC      = gcc
-CFLAGS  = -Wall -Wextra -std=c99 -Iinclude -MMD -MP
-LIBS    = -lm
 
-SRC     = $(wildcard src/*.c)
-OBJ     = $(SRC:.c=.o)
-TARGET  = placer
+CC = gcc
+CFLAGS = -Wall -Wextra -std=c99 -Iinclude
+LDFLAGS = -lm
 
+TARGET = placer
+SRC = $(wildcard src/*.c)
+
+.PHONY: all run report clean clean-output
+
+# Compile
 all: $(TARGET)
 
-$(TARGET): $(OBJ)
-	$(CC) $^ -o $@ $(LIBS)
+$(TARGET): $(SRC)
+	$(CC) $(CFLAGS) $(SRC) $(LDFLAGS) -o $(TARGET)
 
-%.o: %.c
-	$(CC) $(CFLAGS) -c $< -o $@
-
-run: $(TARGET)
+# Run program
+run: all
 	mkdir -p output
 	./$(TARGET)
 
+# Run and display report
+report: run
+	@echo ""
+	@echo "========== REPORT =========="
+	@cat output/report.txt
+
+# Remove executable
 clean:
-	rm -f src/*.o src/*.d $(TARGET)
+	rm -f $(TARGET)
 
--include $(OBJ:.o=.d)
-
-.PHONY: all run clean
+# Remove generated reports
+clean-output:
+	rm -f output/report.txt output/placement_result.csv
